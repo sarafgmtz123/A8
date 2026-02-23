@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel CONEVAL - Pobreza</title>
+
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <script type="text/javascript">
+    google.charts.load('current', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+      // 1) Line Chart
+      var data1 = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza %'],
+        ['2008', 44.4],
+        ['2010', 46.1],
+        ['2012', 45.5],
+        ['2014', 46.2],
+        ['2016', 43.6],
+        ['2018', 41.9]
+      ]);
+
+      var chart1 = new google.visualization.LineChart(document.getElementById('chart1'));
+      chart1.draw(data1, { title: 'Evolución de la pobreza en México' });
+
+      // 2) Column Chart
+      var data2 = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza Extrema %'],
+        ['2008', 11.0],
+        ['2010', 11.3],
+        ['2012', 9.8],
+        ['2014', 9.5],
+        ['2016', 7.6],
+        ['2018', 7.4]
+      ]);
+
+      var chart2 = new google.visualization.ColumnChart(document.getElementById('chart2'));
+      chart2.draw(data2, { title: 'Pobreza extrema en México' });
+
+      // 3) Bar Chart
+      var data3 = google.visualization.arrayToDataTable([
+        ['Indicador', '%'],
+        ['Rezago educativo', 16.9],
+        ['Acceso a salud', 16.2],
+        ['Seguridad social', 57.3],
+        ['Calidad vivienda', 11.1],
+        ['Servicios básicos', 19.8],
+        ['Alimentación', 20.4]
+      ]);
+
+      var chart3 = new google.visualization.BarChart(document.getElementById('chart3'));
+      chart3.draw(data3, { title: 'Carencias sociales 2018' });
+
+      // 4) Pie Chart
+      var data4 = google.visualization.arrayToDataTable([
+        ['Zona', '% Pobreza'],
+        ['Rural', 55.3],
+        ['Urbana', 37.6]
+      ]);
+
+      var chart4 = new google.visualization.PieChart(document.getElementById('chart4'));
+      chart4.draw(data4, { title: 'Pobreza por zona 2018' });
+
+      // 5) Area Chart
+      var data5 = google.visualization.arrayToDataTable([
+        ['Año', 'Millones de personas'],
+        ['2008', 49.5],
+        ['2010', 52.8],
+        ['2012', 53.3],
+        ['2014', 55.3],
+        ['2016', 53.4],
+        ['2018', 52.4]
+      ]);
+
+      var chart5 = new google.visualization.AreaChart(document.getElementById('chart5'));
+      chart5.draw(data5, { title: 'Personas en pobreza (millones)' });
+    }
+  </script>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .chart { width: 900px; height: 420px; max-width: 100%; }
+  </style>
+</head>
+
+<body>
+  <h1>Panel de gráficos (Google Charts)</h1>
+
+  <!-- OJO: Estos DIVs son indispensables -->
+  <div class="grid">
+    <div id="chart1" class="chart"></div>
+    <div id="chart2" class="chart"></div>
+    <div id="chart3" class="chart"></div>
+    <div id="chart4" class="chart"></div>
+    <div id="chart5" class="chart"></div>
+  </div>
+</body>
+</html>
